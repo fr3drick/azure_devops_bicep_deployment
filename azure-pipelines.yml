@@ -4,14 +4,12 @@ trigger:
 name: Deploy Bicep files
 
 variables:
-  vmImageName: "ubuntu-latest"
-
   azureServiceConnection: "myServiceConnection"
   resourceGroupName: "Bicep"
   location: "eastus"
   templateFile: "main.bicep"
 pool:
-  vmImage: $(vmImageName)
+  name: Default
 
 steps:
   - task: AzureCLI@2
