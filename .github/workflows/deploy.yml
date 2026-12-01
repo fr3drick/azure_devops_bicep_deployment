@@ -1,4 +1,14 @@
-on: [push]
+on: 
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      storageAccountPrefix:
+        description: 'Storage account prefix'
+        required: true
+        type: string
+        default: 'storage'
+
 name: Azure Resource Manager
 jobs:
   build-and-deploy:
@@ -19,5 +29,5 @@ jobs:
           subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION }}
           resourceGroupName: ${{ secrets.AZURE_RG }}
           template: ./main.bicep
-          # parameters: storagePrefix=stg
+          parameters: storagePrefix=${{ inputs.storageAccountPrefix || 'storage' }}
           failOnStdErr: false
